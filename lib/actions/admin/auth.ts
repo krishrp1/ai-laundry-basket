@@ -18,6 +18,10 @@ export type LoginState =
   | { status: "error"; message: string };
 
 const GENERIC_ERROR = "Invalid email or password.";
+// Compared against when no admin has the email, so an unknown email costs the
+// same bcrypt work (cost 12, like real hashes) as a wrong password. Otherwise
+// the reply time tells an attacker which emails are admin accounts.
+const DUMMY_HASH = "$2b$12$6YrqyzKzjuEAb.hYZZAbJess5g089nqKT5o7GizBGSPAea91mGtTm";
 
 export async function loginAdmin(
   _prevState: LoginState,
@@ -47,12 +51,8 @@ export async function loginAdmin(
   }
 
   const admin = await db.adminUser.findUnique({ where: { email } });
-  if (!admin) {
-    return { status: "error", message: GENERIC_ERROR };
-  }
-
-  const passwordValid = await bcrypt.compare(password, admin.passwordHash);
-  if (!passwordValid) {
+  const passwordValid = await bcrypt.compare(password, admin?.passwordHash ?? DUMMY_HASH);
+  if (!admin || !passwordValid) {
     return { status: "error", message: GENERIC_ERROR };
   }
 
