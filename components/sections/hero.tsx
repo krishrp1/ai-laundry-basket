@@ -35,15 +35,15 @@ export function Hero() {
             className="absolute top-[-4%] -left-[30%] -z-10 w-[165%] max-w-none text-foreground sm:top-[-4%] sm:-left-[18%] sm:w-[135%] lg:top-[-6%] lg:-left-[10%] lg:w-[128%]"
           />
           <p className="eyebrow hero-line" style={{ "--d": 0 } as React.CSSProperties}>
-            Doorstep laundry · South Bengaluru
+            Wash · Iron · Dry clean
           </p>
           <h1
             id="hero-title"
             className="ink-invert mt-6 text-[clamp(2.9rem,5.8vw,5.4rem)] leading-[0.98] font-medium tracking-[-0.045em] lg:[&>span]:whitespace-nowrap"
           >
-            <span className="hero-line block" style={{ "--d": 1 } as React.CSSProperties}>Fresh laundry,</span>
-            <span className="hero-line block" style={{ "--d": 2 } as React.CSSProperties}>without leaving</span>
-            <span className="hero-line block" style={{ "--d": 3 } as React.CSSProperties}>home.</span>
+            <span className="hero-line block" style={{ "--d": 1 } as React.CSSProperties}>Laundry pickup</span>
+            <span className="hero-line block" style={{ "--d": 2 } as React.CSSProperties}>across South</span>
+            <span className="hero-line block" style={{ "--d": 3 } as React.CSSProperties}>Bengaluru.</span>
           </h1>
 
           <p className="hero-line mt-8 max-w-md text-lg text-muted-foreground" style={{ "--d": 4 } as React.CSSProperties}>
@@ -88,7 +88,7 @@ export function Hero() {
             </dl>
             <Link
               href="/pricing#price-estimator"
-              className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
             >
               Estimate your order <ArrowRight className="size-3.5" aria-hidden="true" />
             </Link>

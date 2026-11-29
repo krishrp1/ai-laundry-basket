@@ -67,7 +67,7 @@ body {
   --secondary-foreground: var(--ink);
   --muted: #efefeb;
   /* 6.3:1 on paper, 6.7:1 on white */
-  --muted-foreground: #5c5c58;
+  --muted-foreground: #52524e; /* 7.3:1 on paper */
   --accent: #ecece8;
   --accent-foreground: var(--ink);
   --destructive: oklch(0.5 0.18 28);

@@ -16,7 +16,7 @@ export function Footer() {
       <div className="container-wide border-t border-border py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <Link href="/" className="inline-block rounded-full">
+            <Link href="/" className="inline-flex min-h-11 items-center rounded-full">
               <Brand />
             </Link>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">{siteConfig.description}</p>
@@ -25,10 +25,10 @@ export function Footer() {
               <div>
                 <dt className="eyebrow">Email</dt>
                 <dd className="mt-1.5 flex flex-col">
-                  <a href={`mailto:${contact.email}`} className="inline-flex min-h-9 items-center break-all hover:underline">
+                  <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center break-all hover:underline">
                     {contact.email}
                   </a>
-                  <a href={`mailto:${contact.supportEmail}`} className="inline-flex min-h-9 items-center break-all text-muted-foreground hover:text-foreground hover:underline">
+                  <a href={`mailto:${contact.supportEmail}`} className="inline-flex min-h-11 items-center break-all text-muted-foreground hover:text-foreground hover:underline">
                     {contact.supportEmail}
                   </a>
                 </dd>
@@ -71,7 +71,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex min-h-9 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {item.title}
                     </Link>

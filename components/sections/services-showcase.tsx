@@ -5,15 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 
 import { BrushStroke } from "@/components/brand/brush-stroke";
 import { serviceRates } from "@/components/sections/rates";
-import type { ServiceKey } from "@/config/pricing";
+import { servicePhotos } from "@/components/sections/service-photos";
 import { cn } from "@/lib/utils";
 
-const photos: Record<ServiceKey, { src: string; alt: string }> = {
-  wash_fold: { src: "/images/wash-fold.webp", alt: "Stacks of crisply folded white linen." },
-  wash_iron: { src: "/images/wash-iron.webp", alt: "Pressed shirt collars on wooden hangers." },
-  steam_iron: { src: "/images/steam-iron.webp", alt: "A steam iron standing upright on an ironing board." },
-  dry_cleaning: { src: "/images/dry-cleaning.webp", alt: "Jackets and shirts hanging on a rail." },
-};
 
 /**
  * Every service as a large editorial row: photograph, name, description, live price and
@@ -35,10 +29,11 @@ export function ServicesShowcase() {
               data-reveal-content
             >
               <Image
-                src={photos[service.key].src}
-                alt={photos[service.key].alt}
+                src={servicePhotos[service.key].src}
+                alt={servicePhotos[service.key].alt}
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                // the tall frames crop landscape photos to fill, so they need a source wider than the frame
+                sizes={i % 2 === 0 ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 70vw, 190vw"}
                 className="object-cover"
               />
             </div>

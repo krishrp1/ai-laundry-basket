@@ -28,7 +28,7 @@ export function Navbar() {
       <div className="glass mx-auto flex h-14 [--glass-alpha:80%] max-w-6xl items-center justify-between rounded-full pr-2 pl-5">
         <Link
           href="/"
-          className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="inline-flex min-h-11 items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring"
         >
           <Brand />
         </Link>
@@ -45,7 +45,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "mx-3 py-1.5 text-[0.95rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "mx-3 py-1.5 text-[0.95rem] outline-none focus-visible:ring-3 focus-visible:ring-ring",
                   isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 )}
               >

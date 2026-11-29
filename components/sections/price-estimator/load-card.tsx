@@ -74,7 +74,7 @@ export function LoadCard({
                   aria-pressed={inputMode === mode}
                   onClick={() => setInputMode(mode)}
                   className={cn(
-                    "min-h-9 rounded-full px-4 text-sm font-medium transition-colors",
+                    "min-h-11 rounded-full px-4 text-sm font-medium transition-colors",
                     inputMode === mode
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground"

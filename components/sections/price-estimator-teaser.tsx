@@ -58,7 +58,7 @@ export function PriceEstimatorTeaser() {
                   aria-pressed={serviceKey === s.key}
                   onClick={() => setServiceKey(s.key as "wash_fold" | "wash_iron")}
                   className={cn(
-                    "min-h-10 rounded-full px-5 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "min-h-11 rounded-full px-5 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     serviceKey === s.key ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -143,7 +143,7 @@ export function PriceEstimatorTeaser() {
             </Button>
             <Link
               href="/pricing#price-estimator"
-              className="mt-3 flex min-h-10 items-center justify-center text-sm font-medium underline-offset-4 hover:underline"
+              className="mt-3 flex min-h-11 items-center justify-center text-sm font-medium underline-offset-4 hover:underline"
             >
               Count garments, ironing or dry cleaning
             </Link>
