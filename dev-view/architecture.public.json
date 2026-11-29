@@ -1,0 +1,1568 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": {
+  "name": "A&I Laundry Basket",
+  "summary": "Website for a laundry pickup service in South Bengaluru. Visitors read services and prices, estimate a load in the browser, and send quote or contact requests. Staff sign in to a private back office to work through quotes, orders and messages.",
+  "pattern": {
+   "text": "Next.js App Router monolith with two route groups: a public marketing site and a private admin back office. Pages are Server Components; every write is a Server Action; one Route Handler streams CSV exports.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/(marketing)/layout.tsx",
+     "symbol": "MarketingLayout"
+    },
+    {
+     "path": "app/admin/(dashboard)/layout.tsx",
+     "symbol": "AdminLayout"
+    },
+    {
+     "path": "app/admin/export/[resource]/route.ts",
+     "symbol": "GET"
+    }
+   ]
+  },
+  "deploy": {
+   "text": "Vercel serverless functions pinned to Mumbai (bom1), next to the Supabase Postgres database in ap-south-1. Email goes out through Resend when it is configured.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "vercel.json"
+    },
+    {
+     "path": "lib/email/client.ts",
+     "symbol": "getResendClient"
+    }
+   ]
+  }
+ },
+ "entryPoints": [
+  {
+   "name": "Root layout",
+   "detail": "Fonts, theme provider and site-wide metadata for every route.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/layout.tsx",
+     "symbol": "RootLayout"
+    }
+   ]
+  },
+  {
+   "name": "Marketing layout",
+   "detail": "Navbar, footer and the floating booking button around every public page.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/(marketing)/layout.tsx",
+     "symbol": "MarketingLayout"
+    }
+   ]
+  },
+  {
+   "name": "Proxy (optimistic redirect)",
+   "detail": "For /admin/* only: sends visitors without the admin cookie to /admin/login. Checks cookie presence only.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "proxy.ts",
+     "symbol": "proxy"
+    }
+   ]
+  },
+  {
+   "name": "Admin dashboard layout",
+   "detail": "Calls getCurrentAdmin(), which verifies the JWT and re-reads the admin row — the real gate for the back office.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/admin/(dashboard)/layout.tsx",
+     "symbol": "AdminLayout"
+    },
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "getCurrentAdmin"
+    }
+   ]
+  },
+  {
+   "name": "Error boundaries",
+   "detail": "app/error.tsx for route errors and app/global-error.tsx for errors in the root layout.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/error.tsx",
+     "symbol": "Error"
+    },
+    {
+     "path": "app/global-error.tsx",
+     "symbol": "GlobalError"
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "path": "app/(marketing)",
+   "responsibility": "Public pages: home, services, pricing, quote, contact, about, FAQ and legal pages",
+   "evidence": "verified"
+  },
+  {
+   "path": "app/admin",
+   "responsibility": "Admin login, forbidden page, dashboard sections and the CSV export route",
+   "evidence": "verified"
+  },
+  {
+   "path": "components/sections",
+   "responsibility": "Marketing sections, the quote and contact forms, the price estimator",
+   "evidence": "verified"
+  },
+  {
+   "path": "components/admin",
+   "responsibility": "Admin lists, filters, status forms, pagination",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib/actions",
+   "responsibility": "Server Actions: public forms and admin actions",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib/data",
+   "responsibility": "Admin read queries, list parameters, export",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib/email",
+   "responsibility": "Resend client, send helpers and React Email templates",
+   "evidence": "verified"
+  },
+  {
+   "path": "config",
+   "responsibility": "Pricing, site details and social links",
+   "evidence": "verified"
+  },
+  {
+   "path": "prisma",
+   "responsibility": "Schema, migrations and the seed script",
+   "evidence": "verified"
+  }
+ ],
+ "stack": [
+  {
+   "layer": "Framework and language",
+   "items": [
+    {
+     "name": "Next.js (App Router)",
+     "package": "next",
+     "role": "Routing, Server Components, Server Actions, after() for background email",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "next.config.ts"
+      }
+     ]
+    },
+    {
+     "name": "React",
+     "package": "react",
+     "role": "UI; forms use useActionState",
+     "evidence": "verified"
+    },
+    {
+     "name": "TypeScript",
+     "package": "typescript",
+     "role": "Language",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "tsconfig.json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "Data",
+   "items": [
+    {
+     "name": "Prisma ORM with the pg driver adapter",
+     "package": "@prisma/adapter-pg",
+     "role": "Typed queries and migrations",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/prisma.ts"
+      }
+     ]
+    },
+    {
+     "name": "Supabase Postgres",
+     "role": "Database, reached through Supabase's transaction pooler with a restricted app role",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "prisma/migrations/20260729193000_create_least_privilege_app_role/migration.sql"
+      }
+     ]
+    },
+    {
+     "name": "pg_trgm",
+     "role": "Trigram indexes for the admin search boxes",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "prisma/migrations/20260725083046_add_trigram_search_indexes/migration.sql"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "Auth, security, email",
+   "items": [
+    {
+     "name": "jose",
+     "package": "jose",
+     "role": "HS256 admin session JWT",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/session.ts",
+       "symbol": "createSession"
+      }
+     ]
+    },
+    {
+     "name": "bcryptjs",
+     "package": "bcryptjs",
+     "role": "Admin password hashes (cost 12)",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/admin/auth.ts",
+       "symbol": "loginAdmin"
+      }
+     ]
+    },
+    {
+     "name": "Zod",
+     "package": "zod",
+     "role": "Form and environment validation",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/env.ts"
+      },
+      {
+       "path": "lib/validations/quote.ts",
+       "symbol": "quoteFormSchema"
+      }
+     ]
+    },
+    {
+     "name": "Resend + React Email",
+     "package": "resend",
+     "role": "Confirmation, acknowledgement and status-update emails",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/email/send.tsx",
+       "symbol": "sendQuoteConfirmation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "UI",
+   "items": [
+    {
+     "name": "Tailwind CSS v4",
+     "package": "tailwindcss",
+     "role": "Styling with CSS-variable tokens",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/globals.css"
+      }
+     ]
+    },
+    {
+     "name": "Base UI + shadcn components",
+     "package": "@base-ui/react",
+     "role": "Accordion, select, sheet, radio group and other primitives",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/ui/accordion.tsx"
+      }
+     ]
+    },
+    {
+     "name": "lucide-react",
+     "package": "lucide-react",
+     "role": "Icons",
+     "evidence": "verified"
+    },
+    {
+     "name": "next-themes",
+     "package": "next-themes",
+     "role": "Light/dark theme",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/layout/mode-toggle.tsx",
+       "symbol": "ModeToggle"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "Tooling",
+   "items": [
+    {
+     "name": "Node test runner via tsx",
+     "package": "tsx",
+     "role": "Unit tests (pricing, scheduling, CSV, consent, login timing, authorization)",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/pricing-engine.test.ts"
+      }
+     ]
+    },
+    {
+     "name": "ESLint",
+     "package": "eslint",
+     "role": "Linting",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "eslint.config.mjs"
+      }
+     ]
+    },
+    {
+     "name": "GitHub Actions",
+     "role": "CI: typecheck, lint, test (no build step)",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": ".github/workflows/ci.yml"
+      }
+     ]
+    },
+    {
+     "name": "Monitoring",
+     "role": "No monitoring or error-tracking service is configured; errors go to console.error.",
+     "evidence": "not_found"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Silent success for spam",
+   "detail": "Submissions with a filled honeypot or an implausible fill time get a fake success with a made-up request ID and are not stored.",
+   "tradeoff": "Bots learn nothing; a real person who somehow trips the check sees success but nothing is saved.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/quote.ts",
+     "symbol": "submitQuoteRequest"
+    },
+    {
+     "path": "lib/spam-guards.ts",
+     "symbol": "checkFormSpamSignals"
+    }
+   ]
+  },
+  {
+   "title": "Advisory lock against double submits",
+   "detail": "The duplicate lookup and the insert run in one transaction holding a Postgres advisory lock keyed on the submission's content.",
+   "tradeoff": "Two identical submissions within 60 seconds return the same request ID; works behind the transaction pooler because the lock is transaction-scoped.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/spam-guards.ts",
+     "symbol": "withSubmissionLock"
+    }
+   ]
+  },
+  {
+   "title": "Email after the response",
+   "detail": "Confirmation emails are sent with after(), so a slow or failing email provider never delays or fails the form.",
+   "tradeoff": "The visitor isn't told if the email fails; a retry resends it because duplicates return the existing request.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/quote.ts",
+     "symbol": "submitQuoteRequest"
+    }
+   ]
+  },
+  {
+   "title": "Unauthenticated forms can't change customer identity",
+   "detail": "Customers are upserted by email with an empty update, so a quote can't rewrite an existing customer's stored name or phone.",
+   "tradeoff": "If a returning customer changes their phone number, the customer record keeps the old one; each quote stores what was submitted.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/quote.ts",
+     "symbol": "submitQuoteRequest"
+    }
+   ]
+  },
+  {
+   "title": "Super-admin only for destructive actions",
+   "detail": "Regular admins handle day-to-day status changes; deletes and bulk CSV export need SUPER_ADMIN.",
+   "tradeoff": "Two roles to manage, in exchange for limiting who can remove or bulk-download customer data.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "requireSuperAdmin"
+    }
+   ]
+  }
+ ],
+ "hld": {
+  "boundaries": [
+   {
+    "id": "browser",
+    "label": "Browser",
+    "description": "Untrusted. Public visitors and admins. Holds only the admin's httpOnly cookie.",
+    "evidence": "verified"
+   },
+   {
+    "id": "vercel",
+    "label": "Vercel (bom1)",
+    "description": "Trusted server code. Holds the database URL, session secret and Resend key.",
+    "evidence": "verified"
+   },
+   {
+    "id": "supabase",
+    "label": "Supabase (ap-south-1)",
+    "description": "Postgres with a restricted app role and RLS backstop.",
+    "evidence": "verified"
+   },
+   {
+    "id": "thirdparty",
+    "label": "Third party",
+    "description": "Resend email API.",
+    "evidence": "verified"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "visitor",
+    "label": "Visitor browser",
+    "kind": "client",
+    "boundary": "browser",
+    "x": 90,
+    "y": 170,
+    "responsibility": "Public pages; quote and contact forms; the price estimator runs entirely in the browser.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "components/sections/quote-form/index.tsx",
+      "symbol": "QuoteForm"
+     },
+     {
+      "path": "components/sections/price-estimator/index.tsx",
+      "symbol": "PriceEstimator"
+     }
+    ]
+   },
+   {
+    "id": "adminClient",
+    "label": "Admin browser",
+    "kind": "client",
+    "boundary": "browser",
+    "x": 90,
+    "y": 400,
+    "responsibility": "Back office: lists, filters, status forms, CSV download.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "components/admin/admin-sidebar.tsx",
+      "symbol": "AdminSidebar"
+     }
+    ]
+   },
+   {
+    "id": "proxy",
+    "label": "proxy.ts",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 470,
+    "responsibility": "Cookie-presence redirect for /admin/*.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "proxy.ts",
+      "symbol": "proxy"
+     }
+    ]
+   },
+   {
+    "id": "pages",
+    "label": "Server Components",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 110,
+    "responsibility": "Marketing pages (mostly static) and admin pages that read through lib/data.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/(marketing)/page.tsx",
+      "symbol": "Home"
+     },
+     {
+      "path": "app/admin/(dashboard)/page.tsx",
+      "symbol": "AdminDashboardPage"
+     }
+    ]
+   },
+   {
+    "id": "publicActions",
+    "label": "Public form actions",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 240,
+    "responsibility": "submitQuoteRequest and submitContactMessage: spam signals, validation, rate limit, locked insert, email after response.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/actions/quote.ts",
+      "symbol": "submitQuoteRequest"
+     },
+     {
+      "path": "lib/actions/contact.ts",
+      "symbol": "submitContactMessage"
+     }
+    ]
+   },
+   {
+    "id": "adminActions",
+    "label": "Admin actions + export",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 320,
+    "y": 360,
+    "responsibility": "Login/logout, status changes, quote → order, deletes, CSV export.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/actions/admin/quotes.ts",
+      "symbol": "convertQuoteToOrderAction"
+     },
+     {
+      "path": "app/admin/export/[resource]/route.ts",
+      "symbol": "GET"
+     }
+    ]
+   },
+   {
+    "id": "dal",
+    "label": "Admin DAL",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 560,
+    "y": 400,
+    "responsibility": "verifySession, getCurrentAdmin (re-reads the admin), requireSuperAdmin.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/auth/dal.ts",
+      "symbol": "getCurrentAdmin"
+     }
+    ]
+   },
+   {
+    "id": "guards",
+    "label": "Rate limit + spam guards",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 560,
+    "y": 240,
+    "responsibility": "Postgres fixed-window limiter, honeypot/timing checks, advisory-lock dedupe.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/rate-limit.ts",
+      "symbol": "checkRateLimit"
+     },
+     {
+      "path": "lib/spam-guards.ts",
+      "symbol": "withSubmissionLock"
+     }
+    ]
+   },
+   {
+    "id": "db",
+    "label": "Postgres (Prisma)",
+    "kind": "store",
+    "boundary": "supabase",
+    "x": 810,
+    "y": 300,
+    "responsibility": "Customers, quotes, orders, status history, messages, admins, rate-limit hits.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "prisma/schema.prisma"
+     }
+    ]
+   },
+   {
+    "id": "resend",
+    "label": "Resend",
+    "kind": "external",
+    "boundary": "thirdparty",
+    "x": 810,
+    "y": 110,
+    "responsibility": "Sends confirmations to visitors and lead alerts to the business inbox. Optional: skipped when no key is set.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/email/client.ts",
+      "symbol": "getResendClient"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "visitor",
+    "to": "pages",
+    "label": "page requests",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "visitor",
+    "to": "publicActions",
+    "label": "quote / contact submit",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "adminClient",
+    "to": "proxy",
+    "label": "/admin/* requests",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "proxy",
+    "to": "pages",
+    "label": "pass or redirect to login",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "adminClient",
+    "to": "adminActions",
+    "label": "status forms, deletes, CSV",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "publicActions",
+    "to": "guards",
+    "label": "spam check, rate limit, lock",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "adminActions",
+    "to": "guards",
+    "label": "login rate limit",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "adminActions",
+    "to": "dal",
+    "label": "getCurrentAdmin / requireSuperAdmin",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "pages",
+    "to": "dal",
+    "label": "admin layout gate",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "pages",
+    "to": "db",
+    "label": "admin list and detail queries",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "publicActions",
+    "to": "db",
+    "label": "customer upsert + quote/message insert",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "adminActions",
+    "to": "db",
+    "label": "updates, transactions, deletes",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "guards",
+    "to": "db",
+    "label": "rate_limit rows, advisory lock",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "dal",
+    "to": "db",
+    "label": "load admin row",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "publicActions",
+    "to": "resend",
+    "label": "confirmation email (after response)",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "adminActions",
+    "to": "resend",
+    "label": "order status email",
+    "relation": "direct",
+    "evidence": "verified"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "id": "quote",
+   "title": "Request a quote",
+   "summary": "A visitor books a pickup; the request is stored once, even on double-click, and a confirmation email follows.",
+   "steps": [
+    {
+     "title": "Fill in the form",
+     "node": "visitor",
+     "detail": "QuoteForm validates fields on the client first and includes a hidden honeypot and the time the form was rendered.",
+     "request": "FormData { name, email, phone, address, city, zip, customerType, serviceType, estimatedWeight, recurring, pickupDate, pickupTime, deliveryDate?, urgency, specialInstructions?, contactMethod, consent, honeypot, formRenderedAt }",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/sections/quote-form/index.tsx",
+       "symbol": "QuoteForm"
+      }
+     ]
+    },
+    {
+     "title": "Spam signals",
+     "node": "guards",
+     "detail": "A filled honeypot, a missing timestamp, or a fill time under 1.2 s or over 6 hours counts as spam.",
+     "failure": "Spam gets a fake success response and nothing is stored.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/spam-guards.ts",
+       "symbol": "checkFormSpamSignals"
+      }
+     ]
+    },
+    {
+     "title": "Validate",
+     "node": "publicActions",
+     "detail": "quoteFormSchema validates every field, including consent.",
+     "validation": "quoteFormSchema",
+     "failure": "Field errors returned to the form.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/validations/quote.ts",
+       "symbol": "quoteFormSchema"
+      }
+     ]
+    },
+    {
+     "title": "Rate limit by IP",
+     "node": "guards",
+     "detail": "Key quote:<ip>, 5 per 10 minutes, counted in a Serializable transaction.",
+     "failure": "\"Too many submissions\" form error.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/rate-limit.ts",
+       "symbol": "checkRateLimit"
+      }
+     ]
+    },
+    {
+     "title": "Locked insert",
+     "node": "db",
+     "detail": "Inside a transaction holding an advisory lock: return the existing request ID if the same email, service and pickup date arrived in the last 60 s; otherwise upsert the customer (never overwriting identity) and insert the quote with consent time and policy version.",
+     "state": "New QuoteRequest row; Customer created if new",
+     "failure": "Unexpected DB errors become a retryable form error.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/spam-guards.ts",
+       "symbol": "withSubmissionLock"
+      },
+      {
+       "path": "lib/actions/quote.ts",
+       "symbol": "submitQuoteRequest"
+      }
+     ]
+    },
+    {
+     "title": "Confirm",
+     "node": "resend",
+     "detail": "Returns { status: success, requestId } at once; the confirmation email is sent afterwards with after().",
+     "response": "{ status: \"success\", requestId }",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/email/send.tsx",
+       "symbol": "sendQuoteConfirmation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "title": "Send a contact message",
+   "summary": "Same protections as the quote form, for a free-text message.",
+   "steps": [
+    {
+     "title": "Submit",
+     "node": "visitor",
+     "detail": "ContactForm with honeypot and render timestamp.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/sections/contact-form/index.tsx",
+       "symbol": "ContactForm"
+      }
+     ]
+    },
+    {
+     "title": "Guard and validate",
+     "node": "guards",
+     "detail": "Spam signals, contactFormSchema, rate limit contact:<ip> 5 per 10 minutes.",
+     "validation": "contactFormSchema",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/contact.ts",
+       "symbol": "submitContactMessage"
+      },
+      {
+       "path": "lib/validations/contact.ts",
+       "symbol": "contactFormSchema"
+      }
+     ]
+    },
+    {
+     "title": "Store once and acknowledge",
+     "node": "db",
+     "detail": "Locked duplicate check on email + message, insert, then an acknowledgement email after the response.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/contact.ts",
+       "symbol": "submitContactMessage"
+      },
+      {
+       "path": "lib/email/send.tsx",
+       "symbol": "sendContactAcknowledgement"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "admin-login",
+   "title": "Admin sign-in",
+   "summary": "Staff sign in to the back office.",
+   "steps": [
+    {
+     "title": "Submit credentials",
+     "node": "adminClient",
+     "detail": "AdminLoginForm posts email and password.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/admin/login-form.tsx",
+       "symbol": "AdminLoginForm"
+      }
+     ]
+    },
+    {
+     "title": "Validate and rate limit",
+     "node": "guards",
+     "detail": "Generic error on invalid input. Rate limit key admin-login:<ip>:<email>, 5 per 15 minutes.",
+     "failure": "\"Too many login attempts\".",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/admin/auth.ts",
+       "symbol": "loginAdmin"
+      }
+     ]
+    },
+    {
+     "title": "Check password",
+     "node": "db",
+     "detail": "bcrypt always runs, against a dummy cost-12 hash when no admin matches, so timing doesn't reveal admin emails.",
+     "failure": "\"Invalid email or password.\" for every failure.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/admin/auth.ts",
+       "symbol": "DUMMY_HASH"
+      },
+      {
+       "path": "lib/actions/admin/login-timing.test.ts"
+      }
+     ]
+    },
+    {
+     "title": "Create session",
+     "node": "adminActions",
+     "detail": "7-day HS256 JWT { adminId, email, role } in the httpOnly SameSite=Lax cookie admin_session; records lastLoginAt; redirects to /admin.",
+     "state": "Cookie admin_session set",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/session.ts",
+       "symbol": "createSession"
+      }
+     ]
+    },
+    {
+     "title": "Gate every admin page",
+     "node": "dal",
+     "detail": "The dashboard layout calls getCurrentAdmin, which re-reads the admin row; a removed admin is sent back to login.",
+     "auth": "getCurrentAdmin",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/auth/dal.ts",
+       "symbol": "getCurrentAdmin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convert",
+   "title": "Turn a quote into an order",
+   "summary": "An admin converts a quote into an order with its first status entry.",
+   "steps": [
+    {
+     "title": "Load the quote",
+     "node": "adminActions",
+     "detail": "Requires a signed-in admin; the quote must exist and be linked to a customer.",
+     "auth": "getCurrentAdmin",
+     "failure": "Throws, shown by the error boundary.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/admin/quotes.ts",
+       "symbol": "convertQuoteToOrderAction"
+      }
+     ]
+    },
+    {
+     "title": "Create order in a transaction",
+     "node": "db",
+     "detail": "Creates the order (status PENDING) with its first status-history entry and marks the quote CONVERTED, all in one transaction.",
+     "state": "LaundryOrder + OrderStatusHistory created; quote status CONVERTED",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/admin/quotes.ts",
+       "symbol": "convertQuoteToOrderAction"
+      }
+     ]
+    },
+    {
+     "title": "Email the customer",
+     "node": "resend",
+     "detail": "Sends a booking confirmation.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/email/send.tsx",
+       "symbol": "sendBookingConfirmation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "order-status",
+   "title": "Update an order's status",
+   "summary": "Each change is recorded in the order's history and the customer is told.",
+   "steps": [
+    {
+     "title": "Choose a status",
+     "node": "adminClient",
+     "detail": "OrderStatusForm posts the new status and an optional note.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/admin/order-status-form.tsx",
+       "symbol": "OrderStatusForm"
+      }
+     ]
+    },
+    {
+     "title": "Validate and write",
+     "node": "db",
+     "detail": "Status must be a known OrderStatus; note trimmed to 500 chars. Updates the order and appends a history row with the admin's email.",
+     "auth": "getCurrentAdmin",
+     "failure": "Unknown status throws; a deleted order redirects to the list.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/actions/admin/orders.ts",
+       "symbol": "updateOrderStatusAction"
+      }
+     ]
+    },
+    {
+     "title": "Notify",
+     "node": "resend",
+     "detail": "Sends an order status update email.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/email/send.tsx",
+       "symbol": "sendOrderStatusUpdate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export",
+   "title": "Export a list as CSV (super admin)",
+   "summary": "Downloads every row that matches the list page's filters.",
+   "steps": [
+    {
+     "title": "Request the export",
+     "node": "adminClient",
+     "detail": "ExportLink builds /admin/export/<resource> with the current filters.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "components/admin/export-link.tsx",
+       "symbol": "ExportLink"
+      }
+     ]
+    },
+    {
+     "title": "Authorize",
+     "node": "dal",
+     "detail": "requireSuperAdmin; regular admins are redirected to /admin/forbidden.",
+     "auth": "requireSuperAdmin",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/auth/dal.ts",
+       "symbol": "requireSuperAdmin"
+      }
+     ]
+    },
+    {
+     "title": "Build the CSV",
+     "node": "db",
+     "detail": "Up to 5000 rows; cells that a spreadsheet would run as formulas are prefixed with an apostrophe.",
+     "response": "text/csv attachment, Cache-Control: no-store; 404 for an unknown resource",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/data/export.ts",
+       "symbol": "exportTable"
+      },
+      {
+       "path": "lib/csv.ts",
+       "symbol": "toCsv"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "id": "submitQuoteRequest",
+   "kind": "server-action",
+   "name": "submitQuoteRequest",
+   "auth": "Public; spam signals; rate limit quote:<ip> 5 per 10 min",
+   "request": "FormData (quote fields + consent + honeypot + timestamp)",
+   "validation": "quoteFormSchema",
+   "response": "{ status: \"success\", requestId } | { status: \"error\", errors, formError? }",
+   "sideEffects": "Customer upsert, QuoteRequest insert, confirmation email after response",
+   "errors": "Field errors; rate-limit message; retryable form error on DB failure",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/quote.ts",
+     "symbol": "submitQuoteRequest"
+    }
+   ],
+   "flows": [
+    "quote"
+   ]
+  },
+  {
+   "id": "submitContactMessage",
+   "kind": "server-action",
+   "name": "submitContactMessage",
+   "auth": "Public; spam signals; rate limit contact:<ip> 5 per 10 min",
+   "request": "FormData (contact fields + consent + honeypot + timestamp)",
+   "validation": "contactFormSchema",
+   "response": "Form state with success or errors",
+   "sideEffects": "ContactMessage insert, acknowledgement email",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/contact.ts",
+     "symbol": "submitContactMessage"
+    }
+   ],
+   "flows": [
+    "contact"
+   ]
+  },
+  {
+   "id": "loginAdmin",
+   "kind": "server-action",
+   "name": "loginAdmin",
+   "auth": "Public; rate limit admin-login:<ip>:<email> 5 per 15 min",
+   "request": "FormData { email, password }",
+   "response": "LoginState error, or cookie + redirect to /admin",
+   "sideEffects": "Session cookie; lastLoginAt updated",
+   "errors": "One generic message for every failure",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/auth.ts",
+     "symbol": "loginAdmin"
+    }
+   ],
+   "flows": [
+    "admin-login"
+   ]
+  },
+  {
+   "id": "logoutAdmin",
+   "kind": "server-action",
+   "name": "logoutAdmin",
+   "auth": "Any caller",
+   "request": "none",
+   "response": "Deletes the cookie, redirect to /admin/login",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/auth.ts",
+     "symbol": "logoutAdmin"
+    }
+   ]
+  },
+  {
+   "id": "updateQuoteStatusAction",
+   "kind": "server-action",
+   "name": "updateQuoteStatusAction",
+   "auth": "Admin",
+   "request": "quote id + FormData { status }",
+   "response": "Revalidates and redirects",
+   "sideEffects": "Quote status updated",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/quotes.ts",
+     "symbol": "updateQuoteStatusAction"
+    }
+   ]
+  },
+  {
+   "id": "deleteQuoteRequestAction",
+   "kind": "server-action",
+   "name": "deleteQuoteRequestAction",
+   "auth": "SUPER_ADMIN",
+   "request": "quote id",
+   "response": "Revalidates and redirects",
+   "sideEffects": "Quote deleted",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/quotes.ts",
+     "symbol": "deleteQuoteRequestAction"
+    }
+   ]
+  },
+  {
+   "id": "convertQuoteToOrderAction",
+   "kind": "server-action",
+   "name": "convertQuoteToOrderAction",
+   "auth": "Admin",
+   "request": "quote id",
+   "response": "Redirect to the new order",
+   "sideEffects": "Transaction: order + history + quote CONVERTED; booking email",
+   "errors": "Throws when the quote is missing or has no customer",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/quotes.ts",
+     "symbol": "convertQuoteToOrderAction"
+    }
+   ],
+   "flows": [
+    "convert"
+   ]
+  },
+  {
+   "id": "updateOrderStatusAction",
+   "kind": "server-action",
+   "name": "updateOrderStatusAction",
+   "auth": "Admin",
+   "request": "order id + FormData { status, note? }",
+   "validation": "isOrderStatus; note ≤ 500 chars",
+   "response": "Revalidates the order",
+   "sideEffects": "Order status + history row; status email",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/orders.ts",
+     "symbol": "updateOrderStatusAction"
+    }
+   ],
+   "flows": [
+    "order-status"
+   ]
+  },
+  {
+   "id": "updateMessageStatusAction",
+   "kind": "server-action",
+   "name": "updateMessageStatusAction",
+   "auth": "Admin",
+   "request": "message id + FormData { status }",
+   "response": "Revalidates",
+   "sideEffects": "Message status updated",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/messages.ts",
+     "symbol": "updateMessageStatusAction"
+    }
+   ]
+  },
+  {
+   "id": "deleteMessageAction",
+   "kind": "server-action",
+   "name": "deleteMessageAction",
+   "auth": "SUPER_ADMIN",
+   "request": "message id",
+   "response": "Revalidates and redirects",
+   "sideEffects": "Message deleted",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/actions/admin/messages.ts",
+     "symbol": "deleteMessageAction"
+    }
+   ]
+  },
+  {
+   "id": "export",
+   "kind": "route-handler",
+   "name": "CSV export",
+   "method": "GET",
+   "path": "/admin/export/[resource]",
+   "auth": "SUPER_ADMIN (requireSuperAdmin)",
+   "request": "resource path param + list filters as query string",
+   "response": "text/csv attachment (UTF-8 BOM), Cache-Control: no-store",
+   "statusCodes": [
+    {
+     "code": "200",
+     "meaning": "CSV body"
+    },
+    {
+     "code": "404",
+     "meaning": "Unknown resource"
+    }
+   ],
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/admin/export/[resource]/route.ts",
+     "symbol": "GET"
+    }
+   ],
+   "flows": [
+    "export"
+   ]
+  }
+ ],
+ "storage": [
+  {
+   "name": "Postgres via Prisma",
+   "kind": "Relational database",
+   "summary": "Nine tables (see the generated schema). The app connects as a restricted role that can only read and write its own tables; RLS is forced on every table with no policies.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "prisma/schema.prisma"
+    },
+    {
+     "path": "prisma/migrations/20261129100000_enable_rls_and_app_role_bypass/migration.sql"
+    }
+   ],
+   "details": [
+    {
+     "label": "Search",
+     "value": "Trigram GIN indexes on names, emails, phones and request IDs"
+    },
+    {
+     "label": "Unused table",
+     "value": "Service is seeded but not read by the app; prices come from config/pricing.ts"
+    }
+   ]
+  },
+  {
+   "name": "Admin session cookie",
+   "kind": "Browser cookie",
+   "summary": "\"admin_session\": HS256 JWT { adminId, email, role }, httpOnly, SameSite=Lax, Secure in production, 7-day expiry.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/session.ts",
+     "symbol": "createSession"
+    }
+   ]
+  },
+  {
+   "name": "Theme preference",
+   "kind": "localStorage (next-themes)",
+   "summary": "next-themes stores the chosen theme. No other app browser-storage keys were found.",
+   "evidence": "inferred",
+   "sourceRefs": [
+    {
+     "path": "components/layout/mode-toggle.tsx",
+     "symbol": "ModeToggle"
+    }
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "name": "Price estimator",
+   "kind": "client component + pure engine",
+   "responsibility": "Garment counts → weight, service price, express surcharge, coupon; runs in the browser. Unit-tested.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/sections/price-estimator/index.tsx",
+     "symbol": "PriceEstimator"
+    },
+    {
+     "path": "lib/pricing-engine.ts",
+     "symbol": "computeEstimate_UI"
+    }
+   ]
+  },
+  {
+   "name": "Scheduling",
+   "kind": "pure module",
+   "responsibility": "Business hours, pickup windows, delivery estimates. Unit-tested.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/scheduling.ts",
+     "symbol": "getAvailablePickupWindows"
+    }
+   ]
+  },
+  {
+   "name": "Quote form",
+   "kind": "client component",
+   "responsibility": "Multi-field booking form with client-side validation, focus on first invalid field, success state.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/sections/quote-form/index.tsx",
+     "symbol": "QuoteForm"
+    }
+   ]
+  },
+  {
+   "name": "Spam guards",
+   "kind": "server library",
+   "responsibility": "Honeypot/timing signals and the advisory-lock wrapper.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/spam-guards.ts",
+     "symbol": "checkFormSpamSignals"
+    }
+   ]
+  },
+  {
+   "name": "Rate limiter",
+   "kind": "server library",
+   "responsibility": "Fixed-window limiter over RateLimitHit with opportunistic pruning.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/rate-limit.ts",
+     "symbol": "checkRateLimit"
+    }
+   ]
+  },
+  {
+   "name": "Admin DAL",
+   "kind": "server library",
+   "responsibility": "verifySession, getCurrentAdmin, requireSuperAdmin.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "requireSuperAdmin"
+    }
+   ]
+  },
+  {
+   "name": "Admin data layer",
+   "kind": "server library",
+   "responsibility": "Filtered, paginated lists and detail queries for customers, orders, quotes, messages; dashboard stats.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/data/orders.ts",
+     "symbol": "listOrders"
+    },
+    {
+     "path": "lib/data/dashboard.ts",
+     "symbol": "getDashboardStats"
+    }
+   ]
+  },
+  {
+   "name": "Email",
+   "kind": "server library",
+   "responsibility": "Resend client (null when unconfigured) and one send function per email.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/email/send.tsx",
+     "symbol": "sendOrderStatusUpdate"
+    }
+   ]
+  },
+  {
+   "name": "Environment",
+   "kind": "server library",
+   "responsibility": "Validates required env vars with Zod at startup.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/env.ts"
+    }
+   ]
+  }
+ ],
+ "state": [
+  {
+   "name": "Current admin",
+   "kind": "Server, per request",
+   "scope": "One request",
+   "persistence": "Re-read from the database; memoised with React cache()",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/auth/dal.ts",
+     "symbol": "getCurrentAdmin"
+    }
+   ]
+  },
+  {
+   "name": "Estimator selections",
+   "kind": "React state",
+   "scope": "Estimator component",
+   "persistence": "Memory only",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/sections/price-estimator/index.tsx",
+     "symbol": "PriceEstimator"
+    }
+   ]
+  },
+  {
+   "name": "Form state",
+   "kind": "React useActionState",
+   "scope": "Quote, contact and admin forms",
+   "persistence": "Memory",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/sections/contact-form/index.tsx",
+     "symbol": "ContactForm"
+    }
+   ]
+  },
+  {
+   "name": "Admin list filters",
+   "kind": "URL search params",
+   "scope": "Admin list pages",
+   "persistence": "In the URL (shareable, survives reload)",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/data/list-params.ts",
+     "symbol": "parseListParams"
+    }
+   ]
+  }
+ ],
+ "controls": [],
+ "findings": {
+  "existing": [],
+  "limitations": [],
+  "risks": [],
+  "improvements": []
+ },
+ "coverage": {
+  "inspected": [
+   "app/ (routes, layouts, error boundaries, export route)",
+   "lib/actions, lib/auth, lib/data, lib/session, lib/rate-limit, lib/spam-guards, lib/request-ip, lib/csv, lib/env, lib/email (send helpers)",
+   "proxy.ts, vercel.json, next.config.ts",
+   "prisma/schema.prisma and migration names",
+   ".github/workflows/ci.yml"
+  ],
+  "notInspected": [
+   "Individual marketing section components beyond names",
+   "React Email template markup",
+   "components/ui primitives",
+   "prisma/seed.ts in detail",
+   "Runtime behaviour in production"
+  ]
+ }
+}
