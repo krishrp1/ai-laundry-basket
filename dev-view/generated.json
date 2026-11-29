@@ -1,0 +1,2916 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": "A&I Laundry Basket",
+ "commit": "dd6d151",
+ "generatedAt": "2026-11-29",
+ "dependencies": [
+  {
+   "name": "@base-ui/react",
+   "declared": "^1.6.0",
+   "version": "1.6.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@prisma/adapter-pg",
+   "declared": "^7.10.1",
+   "version": "7.10.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@prisma/client",
+   "declared": "^7.10.1",
+   "version": "7.10.1",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "@react-email/components",
+   "declared": "^1.0.12",
+   "version": "1.0.12",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "bcryptjs",
+   "declared": "^3.0.3",
+   "version": "3.0.3",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "class-variance-authority",
+   "declared": "^0.7.1",
+   "version": "0.7.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "clsx",
+   "declared": "^2.1.1",
+   "version": "2.1.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "jose",
+   "declared": "^6.2.4",
+   "version": "6.2.4",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "lucide-react",
+   "declared": "^1.26.0",
+   "version": "1.26.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "next",
+   "declared": "16.4.6",
+   "version": "16.4.6",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "next-themes",
+   "declared": "^0.4.6",
+   "version": "0.4.6",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "pg",
+   "declared": "^8.22.0",
+   "version": "8.22.0",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "react",
+   "declared": "19.2.8",
+   "version": "19.2.8",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "react-dom",
+   "declared": "19.2.8",
+   "version": "19.2.8",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "resend",
+   "declared": "^6.18.0",
+   "version": "6.18.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "server-only",
+   "declared": "^0.0.1",
+   "version": "0.0.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tailwind-merge",
+   "declared": "^3.6.0",
+   "version": "3.6.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tw-animate-css",
+   "declared": "^1.4.0",
+   "version": "1.4.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "zod",
+   "declared": "^4.4.3",
+   "version": "4.6.7",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@tailwindcss/postcss",
+   "declared": "^4",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "@types/bcryptjs",
+   "declared": "^2.4.6",
+   "version": "2.4.6",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/node",
+   "declared": "^20",
+   "version": "20.19.43",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/pg",
+   "declared": "^8.20.0",
+   "version": "8.20.0",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react",
+   "declared": "^19",
+   "version": "19.2.17",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react-dom",
+   "declared": "^19",
+   "version": "19.2.3",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "dotenv",
+   "declared": "^17.4.2",
+   "version": "17.4.2",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "eslint",
+   "declared": "^9",
+   "version": "9.39.5",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "eslint-config-next",
+   "declared": "16.4.6",
+   "version": "16.4.6",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "prisma",
+   "declared": "^7.10.1",
+   "version": "7.10.1",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "shadcn",
+   "declared": "^4.14.1",
+   "version": "4.23.1",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "tailwindcss",
+   "declared": "^4",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "tsx",
+   "declared": "^4.23.1",
+   "version": "4.23.1",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "typescript",
+   "declared": "^5",
+   "version": "5.9.3",
+   "dev": true,
+   "imported": false
+  }
+ ],
+ "pythonDependencies": [],
+ "routes": [
+  {
+   "path": "/",
+   "kind": "error",
+   "file": "app/error.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "global-error",
+   "file": "app/global-error.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "layout",
+   "file": "app/(marketing)/layout.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "layout",
+   "file": "app/layout.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "loading",
+   "file": "app/loading.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "not-found",
+   "file": "app/not-found.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "page",
+   "file": "app/(marketing)/page.tsx"
+  },
+  {
+   "path": "/about",
+   "kind": "page",
+   "file": "app/(marketing)/about/page.tsx"
+  },
+  {
+   "path": "/admin",
+   "kind": "layout",
+   "file": "app/admin/(dashboard)/layout.tsx"
+  },
+  {
+   "path": "/admin",
+   "kind": "loading",
+   "file": "app/admin/(dashboard)/loading.tsx"
+  },
+  {
+   "path": "/admin",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/page.tsx"
+  },
+  {
+   "path": "/admin/customers",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/customers/page.tsx"
+  },
+  {
+   "path": "/admin/customers/[id]",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/customers/[id]/page.tsx"
+  },
+  {
+   "path": "/admin/export/[resource]",
+   "kind": "route",
+   "file": "app/admin/export/[resource]/route.ts",
+   "methods": [
+    "GET"
+   ]
+  },
+  {
+   "path": "/admin/forbidden",
+   "kind": "page",
+   "file": "app/admin/forbidden/page.tsx"
+  },
+  {
+   "path": "/admin/login",
+   "kind": "page",
+   "file": "app/admin/login/page.tsx"
+  },
+  {
+   "path": "/admin/messages",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/messages/page.tsx"
+  },
+  {
+   "path": "/admin/orders",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/orders/page.tsx"
+  },
+  {
+   "path": "/admin/orders/[id]",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/orders/[id]/page.tsx"
+  },
+  {
+   "path": "/admin/quotes",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/quotes/page.tsx"
+  },
+  {
+   "path": "/admin/quotes/[id]",
+   "kind": "page",
+   "file": "app/admin/(dashboard)/quotes/[id]/page.tsx"
+  },
+  {
+   "path": "/contact",
+   "kind": "page",
+   "file": "app/(marketing)/contact/page.tsx"
+  },
+  {
+   "path": "/cookies",
+   "kind": "page",
+   "file": "app/(marketing)/cookies/page.tsx"
+  },
+  {
+   "path": "/faq",
+   "kind": "page",
+   "file": "app/(marketing)/faq/page.tsx"
+  },
+  {
+   "path": "/pricing",
+   "kind": "page",
+   "file": "app/(marketing)/pricing/page.tsx"
+  },
+  {
+   "path": "/privacy",
+   "kind": "page",
+   "file": "app/(marketing)/privacy/page.tsx"
+  },
+  {
+   "path": "/quote",
+   "kind": "page",
+   "file": "app/(marketing)/quote/page.tsx"
+  },
+  {
+   "path": "/refunds",
+   "kind": "page",
+   "file": "app/(marketing)/refunds/page.tsx"
+  },
+  {
+   "path": "/services",
+   "kind": "page",
+   "file": "app/(marketing)/services/page.tsx"
+  },
+  {
+   "path": "/terms",
+   "kind": "page",
+   "file": "app/(marketing)/terms/page.tsx"
+  }
+ ],
+ "serverActions": [
+  {
+   "name": "loginAdmin",
+   "file": "lib/actions/admin/auth.ts"
+  },
+  {
+   "name": "logoutAdmin",
+   "file": "lib/actions/admin/auth.ts"
+  },
+  {
+   "name": "updateMessageStatusAction",
+   "file": "lib/actions/admin/messages.ts"
+  },
+  {
+   "name": "deleteMessageAction",
+   "file": "lib/actions/admin/messages.ts"
+  },
+  {
+   "name": "updateOrderStatusAction",
+   "file": "lib/actions/admin/orders.ts"
+  },
+  {
+   "name": "updateQuoteStatusAction",
+   "file": "lib/actions/admin/quotes.ts"
+  },
+  {
+   "name": "deleteQuoteRequestAction",
+   "file": "lib/actions/admin/quotes.ts"
+  },
+  {
+   "name": "convertQuoteToOrderAction",
+   "file": "lib/actions/admin/quotes.ts"
+  },
+  {
+   "name": "submitContactMessage",
+   "file": "lib/actions/contact.ts"
+  },
+  {
+   "name": "submitQuoteRequest",
+   "file": "lib/actions/quote.ts"
+  }
+ ],
+ "httpRoutes": [],
+ "importGraph": {
+  "nodes": [
+   "app/(marketing)/about/page.tsx",
+   "app/(marketing)/contact/page.tsx",
+   "app/(marketing)/cookies/page.tsx",
+   "app/(marketing)/faq/page.tsx",
+   "app/(marketing)/layout.tsx",
+   "app/(marketing)/page.tsx",
+   "app/(marketing)/pricing/page.tsx",
+   "app/(marketing)/privacy/page.tsx",
+   "app/(marketing)/quote/page.tsx",
+   "app/(marketing)/refunds/page.tsx",
+   "app/(marketing)/services/page.tsx",
+   "app/(marketing)/terms/page.tsx",
+   "app/admin/(dashboard)/customers/[id]/page.tsx",
+   "app/admin/(dashboard)/customers/page.tsx",
+   "app/admin/(dashboard)/layout.tsx",
+   "app/admin/(dashboard)/loading.tsx",
+   "app/admin/(dashboard)/messages/page.tsx",
+   "app/admin/(dashboard)/orders/[id]/page.tsx",
+   "app/admin/(dashboard)/orders/page.tsx",
+   "app/admin/(dashboard)/page.tsx",
+   "app/admin/(dashboard)/quotes/[id]/page.tsx",
+   "app/admin/(dashboard)/quotes/page.tsx",
+   "app/admin/export/[resource]/route.ts",
+   "app/admin/forbidden/page.tsx",
+   "app/admin/login/page.tsx",
+   "app/apple-icon.tsx",
+   "app/error.tsx",
+   "app/global-error.tsx",
+   "app/icon.tsx",
+   "app/layout.tsx",
+   "app/loading.tsx",
+   "app/not-found.tsx",
+   "app/opengraph-image.tsx",
+   "app/robots.ts",
+   "app/sitemap.ts",
+   "components/admin/admin-sidebar.tsx",
+   "components/admin/confirm-submit-button.tsx",
+   "components/admin/detail-field.tsx",
+   "components/admin/export-link.tsx",
+   "components/admin/filters-bar.tsx",
+   "components/admin/link-list-item.tsx",
+   "components/admin/login-form.tsx",
+   "components/admin/order-status-form.tsx",
+   "components/admin/pagination.tsx",
+   "components/admin/status-badge.tsx",
+   "components/admin/status-select-form.tsx",
+   "components/brand/brush-stroke.tsx",
+   "components/effects.tsx",
+   "components/estimator/garment-selector.tsx",
+   "components/estimator/laundry-guide.tsx",
+   "components/estimator/live-estimate-card.tsx",
+   "components/estimator/load-stack.tsx",
+   "components/forms/consent-field.tsx",
+   "components/icons/social-icon.tsx",
+   "components/layout/brand.tsx",
+   "components/layout/floating-booking.tsx",
+   "components/layout/footer.tsx",
+   "components/layout/mode-toggle.tsx",
+   "components/layout/navbar.tsx",
+   "components/legal/business-details.tsx",
+   "components/legal/legal-page.tsx",
+   "components/providers/theme-provider.tsx",
+   "components/sections/about-story.tsx",
+   "components/sections/care-story.tsx",
+   "components/sections/contact-details.tsx",
+   "components/sections/contact-form/form-fields.tsx",
+   "components/sections/contact-form/index.tsx",
+   "components/sections/contact-form/success-state.tsx",
+   "components/sections/contact-form/types.ts",
+   "components/sections/cta.tsx",
+   "components/sections/faq-accordion.tsx",
+   "components/sections/hero.tsx",
+   "components/sections/how-it-works.tsx",
+   "components/sections/page-header.tsx",
+   "components/sections/price-estimator-teaser.tsx",
+   "components/sections/price-estimator/index.tsx",
+   "components/sections/price-estimator/load-card.tsx",
+   "components/sections/price-estimator/pickup-details-card.tsx",
+   "components/sections/price-estimator/service-type-card.tsx",
+   "components/sections/pricing-plans.tsx",
+   "components/sections/quote-form/fields.tsx",
+   "components/sections/quote-form/index.tsx",
+   "components/sections/quote-form/types.ts",
+   "components/sections/quote-sidebar.tsx",
+   "components/sections/rates.ts",
+   "components/sections/service-areas.tsx",
+   "components/sections/service-photos.ts",
+   "components/sections/services-peek.tsx",
+   "components/sections/services-showcase.tsx",
+   "components/seo/faq-json-ld.tsx",
+   "components/seo/organization-json-ld.tsx",
+   "components/ui/accordion.tsx",
+   "components/ui/badge.tsx",
+   "components/ui/button.tsx",
+   "components/ui/card.tsx",
+   "components/ui/checkbox.tsx",
+   "components/ui/dropdown-menu.tsx",
+   "components/ui/input.tsx",
+   "components/ui/label.tsx",
+   "components/ui/radio-group.tsx",
+   "components/ui/select.tsx",
+   "components/ui/separator.tsx",
+   "components/ui/sheet.tsx",
+   "components/ui/skeleton.tsx",
+   "components/ui/stepper.tsx",
+   "components/ui/switch.tsx",
+   "components/ui/table.tsx",
+   "components/ui/textarea.tsx",
+   "config/pricing.ts",
+   "config/site.ts",
+   "config/social.ts",
+   "lib/actions/admin/auth.ts",
+   "lib/actions/admin/messages.ts",
+   "lib/actions/admin/orders.ts",
+   "lib/actions/admin/quotes.ts",
+   "lib/actions/contact.ts",
+   "lib/actions/quote.ts",
+   "lib/auth/dal.ts",
+   "lib/brush.ts",
+   "lib/csv.ts",
+   "lib/data/customers.ts",
+   "lib/data/dashboard.ts",
+   "lib/data/export.ts",
+   "lib/data/list-params.ts",
+   "lib/data/messages.ts",
+   "lib/data/orders.ts",
+   "lib/data/quotes.ts",
+   "lib/email/client.ts",
+   "lib/email/send.tsx",
+   "lib/email/templates/booking-confirmation.tsx",
+   "lib/email/templates/contact-acknowledgement.tsx",
+   "lib/email/templates/internal-new-lead.tsx",
+   "lib/email/templates/layout.tsx",
+   "lib/email/templates/order-status-update.tsx",
+   "lib/email/templates/quote-confirmation.tsx",
+   "lib/enum-maps.ts",
+   "lib/env.ts",
+   "lib/focus-first-invalid.ts",
+   "lib/format.ts",
+   "lib/ids.ts",
+   "lib/order-status-labels.ts",
+   "lib/pricing-engine.ts",
+   "lib/prisma-errors.ts",
+   "lib/prisma.ts",
+   "lib/rate-limit.ts",
+   "lib/request-ip.ts",
+   "lib/scheduling.ts",
+   "lib/session.ts",
+   "lib/site-url.ts",
+   "lib/spam-guard-constants.ts",
+   "lib/spam-guards.ts",
+   "lib/utils.ts",
+   "lib/uuid.ts",
+   "lib/validations/consent.ts",
+   "lib/validations/contact.ts",
+   "lib/validations/quote.ts",
+   "next-env.d.ts",
+   "proxy.ts"
+  ],
+  "edges": [
+   [
+    "app/(marketing)/about/page.tsx",
+    "components/sections/about-story.tsx"
+   ],
+   [
+    "app/(marketing)/about/page.tsx",
+    "components/sections/care-story.tsx"
+   ],
+   [
+    "app/(marketing)/about/page.tsx",
+    "components/sections/cta.tsx"
+   ],
+   [
+    "app/(marketing)/about/page.tsx",
+    "components/sections/page-header.tsx"
+   ],
+   [
+    "app/(marketing)/contact/page.tsx",
+    "components/sections/contact-details.tsx"
+   ],
+   [
+    "app/(marketing)/contact/page.tsx",
+    "components/sections/contact-form/index.tsx"
+   ],
+   [
+    "app/(marketing)/contact/page.tsx",
+    "components/sections/page-header.tsx"
+   ],
+   [
+    "app/(marketing)/contact/page.tsx",
+    "components/sections/service-areas.tsx"
+   ],
+   [
+    "app/(marketing)/cookies/page.tsx",
+    "components/legal/legal-page.tsx"
+   ],
+   [
+    "app/(marketing)/cookies/page.tsx",
+    "config/site.ts"
+   ],
+   [
+    "app/(marketing)/faq/page.tsx",
+    "components/sections/cta.tsx"
+   ],
+   [
+    "app/(marketing)/faq/page.tsx",
+    "components/sections/faq-accordion.tsx"
+   ],
+   [
+    "app/(marketing)/faq/page.tsx",
+    "components/sections/page-header.tsx"
+   ],
+   [
+    "app/(marketing)/faq/page.tsx",
+    "components/seo/faq-json-ld.tsx"
+   ],
+   [
+    "app/(marketing)/layout.tsx",
+    "components/layout/navbar.tsx"
+   ],
+   [
+    "app/(marketing)/layout.tsx",
+    "components/effects.tsx"
+   ],
+   [
+    "app/(marketing)/layout.tsx",
+    "components/layout/footer.tsx"
+   ],
+   [
+    "app/(marketing)/layout.tsx",
+    "components/layout/floating-booking.tsx"
+   ],
+   [
+    "app/(marketing)/layout.tsx",
+    "components/seo/organization-json-ld.tsx"
+   ],
+   [
+    "app/(marketing)/page.tsx",
+    "components/sections/care-story.tsx"
+   ],
+   [
+    "app/(marketing)/page.tsx",
+    "components/sections/cta.tsx"
+   ],
+   [
+    "app/(marketing)/page.tsx",
+    "components/sections/hero.tsx"
+   ],
+   [
+    "app/(marketing)/page.tsx",
+    "components/sections/how-it-works.tsx"
+   ],
+   [
+    "app/(marketing)/page.tsx",
+    "components/sections/price-estimator-teaser.tsx"
+   ],
+   [
+    "app/(marketing)/page.tsx",
+    "components/sections/service-areas.tsx"
+   ],
+   [
+    "app/(marketing)/page.tsx",
+    "components/sections/services-peek.tsx"
+   ],
+   [
+    "app/(marketing)/pricing/page.tsx",
+    "components/sections/cta.tsx"
+   ],
+   [
+    "app/(marketing)/pricing/page.tsx",
+    "components/sections/page-header.tsx"
+   ],
+   [
+    "app/(marketing)/pricing/page.tsx",
+    "components/sections/pricing-plans.tsx"
+   ],
+   [
+    "app/(marketing)/pricing/page.tsx",
+    "components/sections/price-estimator/index.tsx"
+   ],
+   [
+    "app/(marketing)/privacy/page.tsx",
+    "components/legal/business-details.tsx"
+   ],
+   [
+    "app/(marketing)/privacy/page.tsx",
+    "components/legal/legal-page.tsx"
+   ],
+   [
+    "app/(marketing)/privacy/page.tsx",
+    "config/site.ts"
+   ],
+   [
+    "app/(marketing)/quote/page.tsx",
+    "components/sections/quote-form/index.tsx"
+   ],
+   [
+    "app/(marketing)/quote/page.tsx",
+    "components/sections/page-header.tsx"
+   ],
+   [
+    "app/(marketing)/quote/page.tsx",
+    "components/sections/quote-sidebar.tsx"
+   ],
+   [
+    "app/(marketing)/quote/page.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "app/(marketing)/quote/page.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "app/(marketing)/refunds/page.tsx",
+    "components/legal/legal-page.tsx"
+   ],
+   [
+    "app/(marketing)/refunds/page.tsx",
+    "config/site.ts"
+   ],
+   [
+    "app/(marketing)/services/page.tsx",
+    "components/sections/cta.tsx"
+   ],
+   [
+    "app/(marketing)/services/page.tsx",
+    "components/sections/how-it-works.tsx"
+   ],
+   [
+    "app/(marketing)/services/page.tsx",
+    "components/sections/page-header.tsx"
+   ],
+   [
+    "app/(marketing)/services/page.tsx",
+    "components/sections/services-showcase.tsx"
+   ],
+   [
+    "app/(marketing)/terms/page.tsx",
+    "components/legal/business-details.tsx"
+   ],
+   [
+    "app/(marketing)/terms/page.tsx",
+    "components/legal/legal-page.tsx"
+   ],
+   [
+    "app/(marketing)/terms/page.tsx",
+    "config/site.ts"
+   ],
+   [
+    "app/admin/(dashboard)/customers/[id]/page.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/customers/[id]/page.tsx",
+    "components/admin/status-badge.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/customers/[id]/page.tsx",
+    "components/admin/link-list-item.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/customers/[id]/page.tsx",
+    "lib/data/customers.ts"
+   ],
+   [
+    "app/admin/(dashboard)/customers/[id]/page.tsx",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "components/ui/table.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "components/admin/filters-bar.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "components/admin/export-link.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "components/admin/pagination.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "lib/data/customers.ts"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "app/admin/(dashboard)/customers/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/admin/(dashboard)/layout.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/admin/(dashboard)/layout.tsx",
+    "components/admin/admin-sidebar.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "components/ui/table.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "components/admin/filters-bar.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "components/admin/pagination.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "components/admin/status-select-form.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "components/admin/confirm-submit-button.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "lib/data/messages.ts"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "lib/actions/admin/messages.ts"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "app/admin/(dashboard)/messages/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "components/admin/status-badge.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "components/admin/order-status-form.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "components/admin/detail-field.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "lib/data/orders.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "lib/actions/admin/orders.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/[id]/page.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "components/ui/table.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "components/admin/filters-bar.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "components/admin/export-link.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "components/admin/pagination.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "components/admin/status-select-form.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "lib/data/orders.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "lib/actions/admin/orders.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "app/admin/(dashboard)/orders/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/admin/(dashboard)/page.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/page.tsx",
+    "components/admin/status-badge.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/page.tsx",
+    "components/admin/link-list-item.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/page.tsx",
+    "lib/data/dashboard.ts"
+   ],
+   [
+    "app/admin/(dashboard)/page.tsx",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "components/admin/status-select-form.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "components/admin/confirm-submit-button.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "components/admin/detail-field.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "lib/data/quotes.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "lib/actions/admin/quotes.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/[id]/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "components/ui/table.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "components/admin/filters-bar.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "components/admin/export-link.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "components/admin/pagination.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "components/admin/status-select-form.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "components/admin/confirm-submit-button.tsx"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "lib/data/quotes.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "lib/actions/admin/quotes.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "app/admin/(dashboard)/quotes/page.tsx",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/admin/export/[resource]/route.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "app/admin/export/[resource]/route.ts",
+    "lib/csv.ts"
+   ],
+   [
+    "app/admin/export/[resource]/route.ts",
+    "lib/data/export.ts"
+   ],
+   [
+    "app/admin/export/[resource]/route.ts",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "app/admin/export/[resource]/route.ts",
+    "lib/format.ts"
+   ],
+   [
+    "app/admin/forbidden/page.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "app/admin/login/page.tsx",
+    "lib/session.ts"
+   ],
+   [
+    "app/admin/login/page.tsx",
+    "components/admin/login-form.tsx"
+   ],
+   [
+    "app/error.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "app/layout.tsx",
+    "config/site.ts"
+   ],
+   [
+    "app/layout.tsx",
+    "components/providers/theme-provider.tsx"
+   ],
+   [
+    "app/loading.tsx",
+    "components/ui/skeleton.tsx"
+   ],
+   [
+    "app/not-found.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "app/opengraph-image.tsx",
+    "config/site.ts"
+   ],
+   [
+    "app/robots.ts",
+    "config/site.ts"
+   ],
+   [
+    "app/sitemap.ts",
+    "config/site.ts"
+   ],
+   [
+    "components/admin/admin-sidebar.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/admin/admin-sidebar.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/admin/admin-sidebar.tsx",
+    "components/ui/sheet.tsx"
+   ],
+   [
+    "components/admin/admin-sidebar.tsx",
+    "lib/actions/admin/auth.ts"
+   ],
+   [
+    "components/admin/admin-sidebar.tsx",
+    "components/layout/brand.tsx"
+   ],
+   [
+    "components/admin/confirm-submit-button.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/admin/export-link.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/admin/export-link.tsx",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "components/admin/filters-bar.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/admin/filters-bar.tsx",
+    "components/ui/select.tsx"
+   ],
+   [
+    "components/admin/login-form.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/admin/login-form.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/admin/login-form.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/admin/login-form.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/admin/login-form.tsx",
+    "lib/actions/admin/auth.ts"
+   ],
+   [
+    "components/admin/login-form.tsx",
+    "components/layout/brand.tsx"
+   ],
+   [
+    "components/admin/order-status-form.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/admin/order-status-form.tsx",
+    "components/ui/textarea.tsx"
+   ],
+   [
+    "components/admin/order-status-form.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/admin/pagination.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/admin/pagination.tsx",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "components/admin/status-badge.tsx",
+    "components/ui/badge.tsx"
+   ],
+   [
+    "components/admin/status-badge.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/admin/status-select-form.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/brand/brush-stroke.tsx",
+    "lib/brush.ts"
+   ],
+   [
+    "components/brand/brush-stroke.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/estimator/garment-selector.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/estimator/garment-selector.tsx",
+    "components/ui/stepper.tsx"
+   ],
+   [
+    "components/estimator/garment-selector.tsx",
+    "lib/pricing-engine.ts"
+   ],
+   [
+    "components/estimator/laundry-guide.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/estimator/live-estimate-card.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/estimator/live-estimate-card.tsx",
+    "components/effects.tsx"
+   ],
+   [
+    "components/estimator/live-estimate-card.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/estimator/live-estimate-card.tsx",
+    "lib/pricing-engine.ts"
+   ],
+   [
+    "components/estimator/load-stack.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/forms/consent-field.tsx",
+    "components/ui/checkbox.tsx"
+   ],
+   [
+    "components/forms/consent-field.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/forms/consent-field.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/icons/social-icon.tsx",
+    "config/social.ts"
+   ],
+   [
+    "components/layout/brand.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/layout/floating-booking.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/layout/footer.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/layout/footer.tsx",
+    "config/social.ts"
+   ],
+   [
+    "components/layout/footer.tsx",
+    "components/icons/social-icon.tsx"
+   ],
+   [
+    "components/layout/footer.tsx",
+    "components/layout/brand.tsx"
+   ],
+   [
+    "components/layout/mode-toggle.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/layout/mode-toggle.tsx",
+    "components/ui/dropdown-menu.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/ui/separator.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/ui/sheet.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/layout/mode-toggle.tsx"
+   ],
+   [
+    "components/layout/navbar.tsx",
+    "components/layout/brand.tsx"
+   ],
+   [
+    "components/legal/business-details.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/legal/legal-page.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/about-story.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/care-story.tsx",
+    "components/brand/brush-stroke.tsx"
+   ],
+   [
+    "components/sections/contact-details.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "components/forms/consent-field.tsx"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "components/ui/radio-group.tsx"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "components/ui/textarea.tsx"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "lib/spam-guard-constants.ts"
+   ],
+   [
+    "components/sections/contact-form/form-fields.tsx",
+    "components/sections/contact-form/types.ts"
+   ],
+   [
+    "components/sections/contact-form/index.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/sections/contact-form/index.tsx",
+    "lib/focus-first-invalid.ts"
+   ],
+   [
+    "components/sections/contact-form/index.tsx",
+    "lib/actions/contact.ts"
+   ],
+   [
+    "components/sections/contact-form/index.tsx",
+    "lib/spam-guard-constants.ts"
+   ],
+   [
+    "components/sections/contact-form/index.tsx",
+    "components/sections/contact-form/form-fields.tsx"
+   ],
+   [
+    "components/sections/contact-form/index.tsx",
+    "components/sections/contact-form/success-state.tsx"
+   ],
+   [
+    "components/sections/contact-form/index.tsx",
+    "components/sections/contact-form/types.ts"
+   ],
+   [
+    "components/sections/contact-form/success-state.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/sections/cta.tsx",
+    "components/brand/brush-stroke.tsx"
+   ],
+   [
+    "components/sections/cta.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/sections/cta.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/faq-accordion.tsx",
+    "components/ui/accordion.tsx"
+   ],
+   [
+    "components/sections/faq-accordion.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/faq-accordion.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/faq-accordion.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/hero.tsx",
+    "components/brand/brush-stroke.tsx"
+   ],
+   [
+    "components/sections/hero.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/sections/hero.tsx",
+    "components/sections/rates.ts"
+   ],
+   [
+    "components/sections/hero.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/hero.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/hero.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/how-it-works.tsx",
+    "components/brand/brush-stroke.tsx"
+   ],
+   [
+    "components/sections/page-header.tsx",
+    "components/brand/brush-stroke.tsx"
+   ],
+   [
+    "components/sections/price-estimator-teaser.tsx",
+    "components/effects.tsx"
+   ],
+   [
+    "components/sections/price-estimator-teaser.tsx",
+    "components/estimator/load-stack.tsx"
+   ],
+   [
+    "components/sections/price-estimator-teaser.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/sections/price-estimator-teaser.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/price-estimator-teaser.tsx",
+    "lib/pricing-engine.ts"
+   ],
+   [
+    "components/sections/price-estimator-teaser.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/price-estimator-teaser.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "components/estimator/laundry-guide.tsx"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "components/estimator/live-estimate-card.tsx"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "lib/pricing-engine.ts"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "lib/scheduling.ts"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "components/sections/price-estimator/service-type-card.tsx"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "components/sections/price-estimator/load-card.tsx"
+   ],
+   [
+    "components/sections/price-estimator/index.tsx",
+    "components/sections/price-estimator/pickup-details-card.tsx"
+   ],
+   [
+    "components/sections/price-estimator/load-card.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/sections/price-estimator/load-card.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/sections/price-estimator/load-card.tsx",
+    "components/estimator/garment-selector.tsx"
+   ],
+   [
+    "components/sections/price-estimator/load-card.tsx",
+    "components/estimator/load-stack.tsx"
+   ],
+   [
+    "components/sections/price-estimator/load-card.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/price-estimator/load-card.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/sections/price-estimator/load-card.tsx",
+    "lib/pricing-engine.ts"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "components/ui/select.tsx"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "components/ui/switch.tsx"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/price-estimator/pickup-details-card.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/price-estimator/service-type-card.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/sections/price-estimator/service-type-card.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/sections/price-estimator/service-type-card.tsx",
+    "components/ui/select.tsx"
+   ],
+   [
+    "components/sections/price-estimator/service-type-card.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/pricing-plans.tsx",
+    "components/ui/table.tsx"
+   ],
+   [
+    "components/sections/pricing-plans.tsx",
+    "components/sections/rates.ts"
+   ],
+   [
+    "components/sections/pricing-plans.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/pricing-plans.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/quote-form/fields.tsx",
+    "components/ui/label.tsx"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "components/ui/card.tsx"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "components/ui/input.tsx"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "components/ui/select.tsx"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "components/forms/consent-field.tsx"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "lib/focus-first-invalid.ts"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "lib/actions/quote.ts"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "lib/spam-guard-constants.ts"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "components/sections/quote-form/fields.tsx"
+   ],
+   [
+    "components/sections/quote-form/index.tsx",
+    "components/sections/quote-form/types.ts"
+   ],
+   [
+    "components/sections/quote-form/types.ts",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/quote-sidebar.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/rates.ts",
+    "lib/format.ts"
+   ],
+   [
+    "components/sections/rates.ts",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/service-areas.tsx",
+    "components/brand/brush-stroke.tsx"
+   ],
+   [
+    "components/sections/service-areas.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/sections/service-areas.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/sections/service-photos.ts",
+    "config/pricing.ts"
+   ],
+   [
+    "components/sections/services-peek.tsx",
+    "components/sections/rates.ts"
+   ],
+   [
+    "components/sections/services-peek.tsx",
+    "components/sections/service-photos.ts"
+   ],
+   [
+    "components/sections/services-peek.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/sections/services-showcase.tsx",
+    "components/brand/brush-stroke.tsx"
+   ],
+   [
+    "components/sections/services-showcase.tsx",
+    "components/sections/rates.ts"
+   ],
+   [
+    "components/sections/services-showcase.tsx",
+    "components/sections/service-photos.ts"
+   ],
+   [
+    "components/sections/services-showcase.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/seo/faq-json-ld.tsx",
+    "components/sections/faq-accordion.tsx"
+   ],
+   [
+    "components/seo/organization-json-ld.tsx",
+    "config/site.ts"
+   ],
+   [
+    "components/seo/organization-json-ld.tsx",
+    "config/social.ts"
+   ],
+   [
+    "components/ui/accordion.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/badge.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/button.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/card.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/checkbox.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/dropdown-menu.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/input.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/label.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/radio-group.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/select.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/separator.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/sheet.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/sheet.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/ui/skeleton.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/stepper.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/ui/stepper.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/switch.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/table.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/textarea.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "config/site.ts",
+    "lib/site-url.ts"
+   ],
+   [
+    "lib/actions/admin/auth.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/admin/auth.ts",
+    "lib/session.ts"
+   ],
+   [
+    "lib/actions/admin/auth.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "lib/actions/admin/auth.ts",
+    "lib/request-ip.ts"
+   ],
+   [
+    "lib/actions/admin/messages.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/admin/messages.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/actions/admin/messages.ts",
+    "lib/prisma-errors.ts"
+   ],
+   [
+    "lib/actions/admin/orders.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/admin/orders.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/actions/admin/orders.ts",
+    "lib/order-status-labels.ts"
+   ],
+   [
+    "lib/actions/admin/orders.ts",
+    "lib/email/send.tsx"
+   ],
+   [
+    "lib/actions/admin/orders.ts",
+    "lib/prisma-errors.ts"
+   ],
+   [
+    "lib/actions/admin/quotes.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/actions/admin/quotes.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/actions/admin/quotes.ts",
+    "lib/ids.ts"
+   ],
+   [
+    "lib/actions/admin/quotes.ts",
+    "lib/email/send.tsx"
+   ],
+   [
+    "lib/actions/admin/quotes.ts",
+    "lib/prisma-errors.ts"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "lib/validations/contact.ts"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "lib/enum-maps.ts"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "lib/ids.ts"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "lib/spam-guards.ts"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "lib/request-ip.ts"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "lib/email/send.tsx"
+   ],
+   [
+    "lib/actions/contact.ts",
+    "config/site.ts"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "lib/validations/quote.ts"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "lib/enum-maps.ts"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "lib/ids.ts"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "lib/spam-guards.ts"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "lib/request-ip.ts"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "lib/email/send.tsx"
+   ],
+   [
+    "lib/actions/quote.ts",
+    "config/site.ts"
+   ],
+   [
+    "lib/auth/dal.ts",
+    "lib/session.ts"
+   ],
+   [
+    "lib/auth/dal.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/customers.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/data/customers.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/customers.ts",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "lib/data/customers.ts",
+    "lib/uuid.ts"
+   ],
+   [
+    "lib/data/dashboard.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/data/dashboard.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/export.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/data/export.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/export.ts",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "lib/data/export.ts",
+    "lib/data/orders.ts"
+   ],
+   [
+    "lib/data/export.ts",
+    "lib/data/quotes.ts"
+   ],
+   [
+    "lib/data/export.ts",
+    "lib/data/customers.ts"
+   ],
+   [
+    "lib/data/messages.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/data/messages.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/messages.ts",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "lib/data/messages.ts",
+    "lib/uuid.ts"
+   ],
+   [
+    "lib/data/orders.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/data/orders.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/orders.ts",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "lib/data/orders.ts",
+    "lib/uuid.ts"
+   ],
+   [
+    "lib/data/quotes.ts",
+    "lib/auth/dal.ts"
+   ],
+   [
+    "lib/data/quotes.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/data/quotes.ts",
+    "lib/data/list-params.ts"
+   ],
+   [
+    "lib/data/quotes.ts",
+    "lib/uuid.ts"
+   ],
+   [
+    "lib/email/client.ts",
+    "lib/env.ts"
+   ],
+   [
+    "lib/email/send.tsx",
+    "lib/email/client.ts"
+   ],
+   [
+    "lib/email/send.tsx",
+    "lib/email/templates/quote-confirmation.tsx"
+   ],
+   [
+    "lib/email/send.tsx",
+    "lib/email/templates/booking-confirmation.tsx"
+   ],
+   [
+    "lib/email/send.tsx",
+    "lib/email/templates/order-status-update.tsx"
+   ],
+   [
+    "lib/email/send.tsx",
+    "lib/email/templates/internal-new-lead.tsx"
+   ],
+   [
+    "lib/email/send.tsx",
+    "lib/email/templates/contact-acknowledgement.tsx"
+   ],
+   [
+    "lib/email/templates/booking-confirmation.tsx",
+    "lib/email/templates/layout.tsx"
+   ],
+   [
+    "lib/email/templates/contact-acknowledgement.tsx",
+    "lib/email/templates/layout.tsx"
+   ],
+   [
+    "lib/email/templates/internal-new-lead.tsx",
+    "lib/email/templates/layout.tsx"
+   ],
+   [
+    "lib/email/templates/order-status-update.tsx",
+    "lib/email/templates/layout.tsx"
+   ],
+   [
+    "lib/email/templates/quote-confirmation.tsx",
+    "lib/email/templates/layout.tsx"
+   ],
+   [
+    "lib/pricing-engine.ts",
+    "lib/format.ts"
+   ],
+   [
+    "lib/pricing-engine.ts",
+    "config/pricing.ts"
+   ],
+   [
+    "lib/prisma.ts",
+    "lib/env.ts"
+   ],
+   [
+    "lib/rate-limit.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/scheduling.ts",
+    "config/pricing.ts"
+   ],
+   [
+    "lib/scheduling.ts",
+    "lib/format.ts"
+   ],
+   [
+    "lib/session.ts",
+    "lib/env.ts"
+   ],
+   [
+    "lib/spam-guards.ts",
+    "lib/prisma.ts"
+   ],
+   [
+    "lib/spam-guards.ts",
+    "lib/spam-guard-constants.ts"
+   ],
+   [
+    "lib/validations/contact.ts",
+    "lib/validations/consent.ts"
+   ],
+   [
+    "lib/validations/quote.ts",
+    "lib/format.ts"
+   ],
+   [
+    "lib/validations/quote.ts",
+    "lib/validations/consent.ts"
+   ],
+   [
+    "lib/validations/quote.ts",
+    "lib/validations/contact.ts"
+   ]
+  ]
+ },
+ "database": {
+  "source": "prisma/schema.prisma",
+  "models": [
+   {
+    "name": "Customer",
+    "table": "Customer",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "name",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "email",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "phone",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@updatedAt"
+     },
+     {
+      "name": "pickupAddresses",
+      "type": "PickupAddress[]",
+      "attributes": ""
+     },
+     {
+      "name": "quoteRequests",
+      "type": "QuoteRequest[]",
+      "attributes": ""
+     },
+     {
+      "name": "orders",
+      "type": "LaundryOrder[]",
+      "attributes": ""
+     }
+    ],
+    "indexes": [
+     "@@index([email])",
+     "@@index([createdAt])"
+    ]
+   },
+   {
+    "name": "PickupAddress",
+    "table": "PickupAddress",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "customerId",
+      "type": "String",
+      "attributes": "@db.Uuid"
+     },
+     {
+      "name": "customer",
+      "type": "Customer",
+      "attributes": "@relation(fields: [customerId], references: [id], onDelete: Cascade)"
+     },
+     {
+      "name": "line1",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "line2",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "city",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "state",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "zip",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "isDefault",
+      "type": "Boolean",
+      "attributes": "@default(false)"
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@updatedAt"
+     },
+     {
+      "name": "orders",
+      "type": "LaundryOrder[]",
+      "attributes": ""
+     }
+    ],
+    "indexes": [
+     "@@index([customerId])"
+    ]
+   },
+   {
+    "name": "Service",
+    "table": "Service",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "name",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "slug",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "description",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "basePrice",
+      "type": "Decimal?",
+      "attributes": "@db.Decimal(10, 2)"
+     },
+     {
+      "name": "unit",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "active",
+      "type": "Boolean",
+      "attributes": "@default(true)"
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@updatedAt"
+     }
+    ],
+    "indexes": [
+     "@@index([active])"
+    ]
+   },
+   {
+    "name": "QuoteRequest",
+    "table": "QuoteRequest",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "requestId",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "customerId",
+      "type": "String?",
+      "attributes": "@db.Uuid"
+     },
+     {
+      "name": "customer",
+      "type": "Customer?",
+      "attributes": "@relation(fields: [customerId], references: [id], onDelete: SetNull)"
+     },
+     {
+      "name": "name",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "email",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "phone",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "address",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "city",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "zip",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "customerType",
+      "type": "CustomerType",
+      "attributes": "@default(RESIDENTIAL)"
+     },
+     {
+      "name": "serviceType",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "estimatedWeight",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "recurring",
+      "type": "RecurringFrequency",
+      "attributes": "@default(ONE_TIME)"
+     },
+     {
+      "name": "pickupDate",
+      "type": "DateTime",
+      "attributes": ""
+     },
+     {
+      "name": "pickupTime",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "deliveryDate",
+      "type": "DateTime?",
+      "attributes": ""
+     },
+     {
+      "name": "urgency",
+      "type": "Urgency",
+      "attributes": "@default(STANDARD)"
+     },
+     {
+      "name": "specialInstructions",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "contactMethod",
+      "type": "ContactMethod",
+      "attributes": "@default(EMAIL)"
+     },
+     {
+      "name": "status",
+      "type": "QuoteStatus",
+      "attributes": "@default(NEW)"
+     },
+     {
+      "name": "ipAddress",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "consentAt",
+      "type": "DateTime?",
+      "attributes": ""
+     },
+     {
+      "name": "consentVersion",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "order",
+      "type": "LaundryOrder?",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@updatedAt"
+     }
+    ],
+    "indexes": [
+     "@@index([status])",
+     "@@index([email])",
+     "@@index([createdAt])"
+    ]
+   },
+   {
+    "name": "LaundryOrder",
+    "table": "LaundryOrder",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "orderId",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "quoteRequestId",
+      "type": "String?",
+      "attributes": "@unique @db.Uuid"
+     },
+     {
+      "name": "quoteRequest",
+      "type": "QuoteRequest?",
+      "attributes": "@relation(fields: [quoteRequestId], references: [id], onDelete: SetNull)"
+     },
+     {
+      "name": "customerId",
+      "type": "String",
+      "attributes": "@db.Uuid"
+     },
+     {
+      "name": "customer",
+      "type": "Customer",
+      "attributes": "@relation(fields: [customerId], references: [id], onDelete: Restrict)"
+     },
+     {
+      "name": "pickupAddressId",
+      "type": "String?",
+      "attributes": "@db.Uuid"
+     },
+     {
+      "name": "pickupAddress",
+      "type": "PickupAddress?",
+      "attributes": "@relation(fields: [pickupAddressId], references: [id], onDelete: SetNull)"
+     },
+     {
+      "name": "serviceType",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "status",
+      "type": "OrderStatus",
+      "attributes": "@default(PENDING)"
+     },
+     {
+      "name": "quotedPrice",
+      "type": "Decimal?",
+      "attributes": "@db.Decimal(10, 2)"
+     },
+     {
+      "name": "finalPrice",
+      "type": "Decimal?",
+      "attributes": "@db.Decimal(10, 2)"
+     },
+     {
+      "name": "pickupDate",
+      "type": "DateTime?",
+      "attributes": ""
+     },
+     {
+      "name": "pickupTime",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "deliveryDate",
+      "type": "DateTime?",
+      "attributes": ""
+     },
+     {
+      "name": "notes",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "statusHistory",
+      "type": "OrderStatusHistory[]",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@updatedAt"
+     }
+    ],
+    "indexes": [
+     "@@index([status])",
+     "@@index([customerId])",
+     "@@index([createdAt])"
+    ]
+   },
+   {
+    "name": "OrderStatusHistory",
+    "table": "OrderStatusHistory",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "orderId",
+      "type": "String",
+      "attributes": "@db.Uuid"
+     },
+     {
+      "name": "order",
+      "type": "LaundryOrder",
+      "attributes": "@relation(fields: [orderId], references: [id], onDelete: Cascade)"
+     },
+     {
+      "name": "status",
+      "type": "OrderStatus",
+      "attributes": ""
+     },
+     {
+      "name": "note",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "changedBy",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     }
+    ],
+    "indexes": [
+     "@@index([orderId])",
+     "@@index([createdAt])"
+    ]
+   },
+   {
+    "name": "ContactMessage",
+    "table": "ContactMessage",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "requestId",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "name",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "email",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "phone",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "location",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "contactMethod",
+      "type": "ContactMethod",
+      "attributes": "@default(EMAIL)"
+     },
+     {
+      "name": "message",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "status",
+      "type": "ContactStatus",
+      "attributes": "@default(NEW)"
+     },
+     {
+      "name": "ipAddress",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "consentAt",
+      "type": "DateTime?",
+      "attributes": ""
+     },
+     {
+      "name": "consentVersion",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@updatedAt"
+     }
+    ],
+    "indexes": [
+     "@@index([status])",
+     "@@index([email])",
+     "@@index([createdAt])"
+    ]
+   },
+   {
+    "name": "AdminUser",
+    "table": "AdminUser",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "email",
+      "type": "String",
+      "attributes": "@unique"
+     },
+     {
+      "name": "passwordHash",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "name",
+      "type": "String?",
+      "attributes": ""
+     },
+     {
+      "name": "role",
+      "type": "AdminRole",
+      "attributes": "@default(ADMIN)"
+     },
+     {
+      "name": "lastLoginAt",
+      "type": "DateTime?",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     },
+     {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "attributes": "@updatedAt"
+     }
+    ],
+    "indexes": []
+   },
+   {
+    "name": "RateLimitHit",
+    "table": "RateLimitHit",
+    "fields": [
+     {
+      "name": "id",
+      "type": "String",
+      "attributes": "@id @default(uuid()) @db.Uuid"
+     },
+     {
+      "name": "key",
+      "type": "String",
+      "attributes": ""
+     },
+     {
+      "name": "createdAt",
+      "type": "DateTime",
+      "attributes": "@default(now())"
+     }
+    ],
+    "indexes": [
+     "@@index([key, createdAt])"
+    ]
+   }
+  ],
+  "enums": [
+   {
+    "name": "CustomerType",
+    "values": [
+     "RESIDENTIAL",
+     "COMMERCIAL"
+    ]
+   },
+   {
+    "name": "ContactMethod",
+    "values": [
+     "EMAIL",
+     "PHONE",
+     "TEXT"
+    ]
+   },
+   {
+    "name": "Urgency",
+    "values": [
+     "STANDARD",
+     "RUSH",
+     "SAME_DAY"
+    ]
+   },
+   {
+    "name": "RecurringFrequency",
+    "values": [
+     "ONE_TIME",
+     "WEEKLY",
+     "BIWEEKLY",
+     "MONTHLY"
+    ]
+   },
+   {
+    "name": "QuoteStatus",
+    "values": [
+     "NEW",
+     "CONTACTED",
+     "CONVERTED",
+     "CLOSED"
+    ]
+   },
+   {
+    "name": "ContactStatus",
+    "values": [
+     "NEW",
+     "READ",
+     "REPLIED",
+     "SPAM"
+    ]
+   },
+   {
+    "name": "OrderStatus",
+    "values": [
+     "PENDING",
+     "CONFIRMED",
+     "PICKUP_SCHEDULED",
+     "PICKED_UP",
+     "CLEANING",
+     "QUALITY_CHECK",
+     "READY_FOR_DELIVERY",
+     "OUT_FOR_DELIVERY",
+     "DELIVERED",
+     "CANCELLED"
+    ]
+   },
+   {
+    "name": "AdminRole",
+    "values": [
+     "ADMIN",
+     "SUPER_ADMIN"
+    ]
+   }
+  ],
+  "migrations": [
+   "20260724104404_init",
+   "20260725083045_drop_quote_attachment_fields",
+   "20260725083046_add_trigram_search_indexes",
+   "20260729193000_create_least_privilege_app_role",
+   "20261010120000_add_form_consent",
+   "20261129100000_enable_rls_and_app_role_bypass"
+  ]
+ }
+}

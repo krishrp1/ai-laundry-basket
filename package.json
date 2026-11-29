@@ -7,12 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test \"lib/**/*.test.ts\"",
+    "test": "tsx --test \"lib/**/*.test.ts\" \"dev-view/**/*.test.ts\"",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "dev-view:generate": "node scripts/dev-view/generate.mjs",
+    "dev-view:check": "node scripts/dev-view/check.mjs",
+    "dev-view:check-prod": "node scripts/dev-view/check-prod.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

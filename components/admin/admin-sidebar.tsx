@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/sheet";
 import { logoutAdmin } from "@/lib/actions/admin/auth";
 import { Brand } from "@/components/layout/brand";
+import { DevViewButton } from "@/dev-view/header-button";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -91,6 +92,7 @@ export function AdminSidebar({ adminName }: { adminName: string }) {
       <Link href="/admin" className="px-1">
         <Brand label="Admin" />
       </Link>
+      <DevViewButton />
 
       <AdminSidebarNav />
       <AdminLogoutForm adminName={adminName} />
@@ -109,6 +111,7 @@ export function AdminMobileNav({ adminName }: { adminName: string }) {
         <Brand label="Admin" />
       </Link>
 
+      <DevViewButton />
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           render={

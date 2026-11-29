@@ -1,0 +1,24 @@
+{
+ "project": "A&I Laundry Basket",
+ "srcDirs": [
+  "app",
+  "components",
+  "lib",
+  "config"
+ ],
+ "appDir": "app",
+ "prisma": "prisma/schema.prisma",
+ "accent": "#f7f7f4",
+ "toggle": {
+  "side": "left",
+  "offset": 16,
+  "bottom": 16,
+  "mobileBottom": 92
+ },
+ "button": {
+  "bg": "#151515",
+  "fg": "#f7f7f4",
+  "darkBg": "#f7f7f4",
+  "darkFg": "#151515"
+ }
+}

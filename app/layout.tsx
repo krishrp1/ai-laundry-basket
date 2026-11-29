@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { DevViewMount } from "@/dev-view/mount";
 
 // Instrument Sans sets the editorial headlines and figures; Hind (Indian Type
 // Foundry) sets reading text. latin-ext carries ₹, and headings fall back to Hind
@@ -94,6 +95,7 @@ export default function RootLayout({
             {children}
           </main>
         </ThemeProvider>
+        <DevViewMount />
       </body>
     </html>
   );

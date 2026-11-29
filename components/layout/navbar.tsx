@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/sheet";
 import { ModeToggle } from "@/components/layout/mode-toggle";
 import { Brand } from "@/components/layout/brand";
+import { DevViewButton } from "@/dev-view/header-button";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -56,6 +57,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <DevViewButton />
           <ModeToggle />
           <Button
             render={<Link href="/quote" />}
